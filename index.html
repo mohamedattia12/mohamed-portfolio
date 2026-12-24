@@ -1,1 +1,486 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mohamed Essam Attia — Software Developer, Entrepreneur and Youth Leader.">
+<title>Mohamed Essam Attia | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #07090e;
+  --panel: #10141d;
+  --gold: #d9b578;
+  --text: #f4f4f5;
+  --muted: #9da6b5;
+  --border: rgba(217,181,120,.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gold); color: #000; }
+a { color: inherit; text-decoration: none; }
+h1,h2,h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6%;
+  background: rgba(7,9,14,.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo { font-size: 23px; font-weight: 700; color: var(--gold); }
+.nav-links { display: flex; gap: 25px; font-size: 13px; }
+.nav-links a:hover { color: var(--gold); }
+.menu { display: none; color: var(--gold); background: none; border: 0; font-size: 25px; cursor: pointer; }
+
+.hero {
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 50px;
+  padding: 90px 8%;
+  position: relative;
+  background: radial-gradient(ellipse at 80% 40%, #202b3d 0%, transparent 50%);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 { font-size: clamp(48px,7vw,95px); letter-spacing: -4px; }
+.gold { color: var(--gold); }
+.hero h2 { font-size: 20px; margin: 24px 0; font-weight: 500; }
+p { color: var(--muted); }
+.hero p { max-width: 590px; }
+
+.buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+.btn-primary { background: var(--gold); color: #07090e; }
+.btn:hover { transform: translateY(-4px); box-shadow: 0 8px 30px #d9b57822; }
+
+.portrait {
+  position: relative;
+  aspect-ratio: 4/5;
+  max-width: 390px;
+  width: 100%;
+  margin: auto;
+  background: linear-gradient(145deg,#222d40,#0d1119);
+  border: 1px solid var(--border);
+  border-radius: 160px 160px 12px 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.portrait img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials {
+  font-size: 95px;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--gold);
+  opacity: .65;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  padding: 30px 8%;
+  border-block: 1px solid var(--border);
+}
+
+.stat { text-align: center; padding: 20px 8px; }
+.stat strong { font-size: 42px; color: var(--gold); display: block; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+section { padding: 90px 8%; scroll-margin-top: 70px; }
+.section-title { font-size: clamp(32px,5vw,53px); margin-bottom: 20px; }
+.intro { max-width: 700px; margin-bottom: 40px; }
+
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  transition: transform .3s, border-color .3s;
+}
+
+.card:hover { transform: translateY(-7px); border-color: var(--gold); }
+.card h3 { font-size: 24px; margin: 16px 0 12px; }
+.card p { font-size: 14px; }
+.card-number { color: var(--gold); font-size: 12px; letter-spacing: 3px; }
+
+.project-cover {
+  height: 180px;
+  border-radius: 8px;
+  background: radial-gradient(circle at top right,#34445d,#101722);
+  display: grid;
+  place-items: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  border: 1px solid var(--border);
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.tag {
+  font-size: 10px;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 30px;
+}
+
+.timeline {
+  border-left: 1px solid var(--gold);
+  padding-left: 30px;
+  margin-top: 35px;
+}
+.event { position: relative; padding-bottom: 40px; }
+.event:before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.event h3 { margin: 10px 0; }
+.event small { color: var(--gold); }
+
+.skills-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+
+.contact {
+  text-align: center;
+  background: radial-gradient(ellipse at center,#192332,transparent 70%);
+}
+.contact p { max-width: 600px; margin: auto; }
+.contact .buttons { justify-content: center; }
+
+footer {
+  padding: 30px 8%;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reveal { opacity: 0; transform: translateY(25px); transition: .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media(max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 65px; }
+  .portrait { max-width: 280px; }
+  .grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2,1fr); }
+  h1 { letter-spacing: -2px; }
+  .menu { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: #10141d;
+    padding: 25px;
+    flex-direction: column;
+  }
+  .nav-links.open { display: flex; }
+  section { padding: 65px 6%; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#home">ME<span style="color:white">.</span></a>
+  <button class="menu" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#ventures">Ventures</a>
+    <a href="#skills">Expertise</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div>
+    <div class="eyebrow">Technology · Business · Leadership</div>
+    <h1>Mohamed<br><span class="gold">Essam Attia.</span></h1>
+    <h2>Software Developer & Entrepreneur</h2>
+    <p>Building intelligent digital solutions, transforming ideas into products, and pursuing meaningful impact through technology, entrepreneurship and community leadership.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
+      <a class="btn" href="#contact">Get In Touch</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <span class="initials">ME</span>
+    <img src="profile.jpg" alt="Mohamed Essam Attia" onerror="this.remove()">
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><strong>2022</strong><span>Development Journey</span></div>
+  <div class="stat"><strong>11+</strong><span>Completed Projects</span></div>
+  <div class="stat"><strong>16+</strong><span>Clients Served</span></div>
+  <div class="stat"><strong>4</strong><span>Client Markets</span></div>
+</div>
+
+<section id="about" class="reveal">
+  <div class="eyebrow">01 / About Me</div>
+  <h2 class="section-title">Driven by <span class="gold">Purpose.</span></h2>
+  <p class="intro">I am a Computer Science and Artificial Intelligence student at Pharos University in Alexandria, Egypt, with professional freelance software development experience since 2024. My interests span enterprise software, artificial intelligence, business development and youth leadership.</p>
+  <div class="timeline">
+    <div class="event">
+      <small>2022 — PRESENT</small>
+      <h3>Software Development Journey</h3>
+      <p>Developing technical expertise across programming, web applications and software engineering.</p>
+    </div>
+    <div class="event">
+      <small>2024 — PRESENT</small>
+      <h3>Freelance Full-Stack Developer</h3>
+      <p>Delivering software solutions for clients in Egypt, the United Kingdom, the UAE and India.</p>
+    </div>
+    <div class="event">
+      <small>EDUCATION</small>
+      <h3>Pharos University in Alexandria</h3>
+      <p>Computer Science & Artificial Intelligence.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="eyebrow">02 / Selected Work</div>
+  <h2 class="section-title">Engineering <span class="gold">Solutions.</span></h2>
+  <p class="intro">Selected professional, entrepreneurial and academic software projects.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="project-cover">NEXUS / ERP</div>
+      <h3>NEXUS ERP</h3>
+      <p>Enterprise resource planning system covering human resources, inventory, procurement, accounting, CRM and reporting.</p>
+      <div class="tags">
+        <span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="project-cover">MEDCORE +</div>
+      <h3>MEDCORE HMS</h3>
+      <p>Hospital management software covering electronic health records, appointments, pharmacy, billing and patient services.</p>
+      <div class="tags">
+        <span class="tag">FastAPI</span><span class="tag">Flutter</span><span class="tag">Next.js</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="project-cover">MEDNEXA</div>
+      <h3>MEDNEXA</h3>
+      <p>A medical education technology project focused on virtual hospital training and interactive clinical learning.</p>
+      <div class="tags">
+        <span class="tag">HealthTech</span><span class="tag">Supabase</span><span class="tag">TypeScript</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="project-cover">SHIFT / 26</div>
+      <h3>SHIFT26</h3>
+      <p>Academic software engineering project exploring substitution encryption, system requirements and software testing.</p>
+      <div class="tags"><span class="tag">Encryption</span><span class="tag">Academic</span></div>
+    </article>
+
+    <article class="card">
+      <div class="project-cover">ROBOT / AI</div>
+      <h3>Warehouse Robot Planner</h3>
+      <p>Academic intelligent systems project exploring search algorithms and warehouse robot planning.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">AI</span><span class="tag">Algorithms</span></div>
+    </article>
+
+    <article class="card">
+      <div class="project-cover">FOOD / APP</div>
+      <h3>Food Delivery Prototype</h3>
+      <p>Academic application prototype exploring user experience and digital food ordering workflows.</p>
+      <div class="tags"><span class="tag">Prototype</span><span class="tag">UI/UX</span></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="ventures" class="reveal">
+  <div class="eyebrow">03 / Entrepreneurship</div>
+  <h2 class="section-title">Beyond <span class="gold">Code.</span></h2>
+
+  <div class="grid">
+    <article class="card">
+      <span class="card-number">01 — TECHNOLOGY</span>
+      <h3>Devpulse</h3>
+      <p>Software solutions, digital products and enterprise application development.</p>
+    </article>
+    <article class="card">
+      <span class="card-number">02 — HEALTHTECH</span>
+      <h3>MEDNEXA</h3>
+      <p>Technology-driven medical education and virtual clinical training.</p>
+    </article>
+    <article class="card" style="background:#103b2c">
+      <span class="card-number">03 — CONSUMER BRAND</span>
+      <h3>KARO</h3>
+      <p>A specialty coffee brand focused on quality, identity and customer experience.</p>
+    </article>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="eyebrow">04 / Expertise</div>
+  <h2 class="section-title">Technical <span class="gold">Arsenal.</span></h2>
+
+  <div class="skills-grid">
+    <div class="card">
+      <h3>Programming</h3>
+      <p>Python · JavaScript · TypeScript · Java · C++ · C# · PHP · Dart · SQL</p>
+    </div>
+    <div class="card">
+      <h3>Frontend</h3>
+      <p>React · Next.js · Angular · Vue.js · Tailwind CSS · Bootstrap · HTML5 · CSS3</p>
+    </div>
+    <div class="card">
+      <h3>Backend</h3>
+      <p>Node.js · NestJS · Express · FastAPI · Flask · .NET</p>
+    </div>
+    <div class="card">
+      <h3>Data & Mobile</h3>
+      <p>PostgreSQL · MySQL · Redis · Supabase · Firebase · Flutter</p>
+    </div>
+    <div class="card">
+      <h3>Artificial Intelligence</h3>
+      <p>Machine Learning · PyTorch · TensorFlow · Pandas · Computer Vision · LLMs</p>
+    </div>
+    <div class="card">
+      <h3>Software Engineering</h3>
+      <p>System Design · REST APIs · Microservices · UML · Agile · GitHub · Linux</p>
+    </div>
+  </div>
+</section>
+
+<section id="leadership" class="reveal">
+  <div class="eyebrow">05 / Community</div>
+  <h2 class="section-title">Leadership & <span class="gold">Impact.</span></h2>
+  <div class="grid">
+    <div class="card"><h3>YLC</h3><p>Youth leadership and personal development.</p></div>
+    <div class="card"><h3>SYS Youth Summit</h3><p>Organizing committee participation.</p></div>
+    <div class="card"><h3>Life Makers</h3><p>Volunteering and community development.</p></div>
+    <div class="card"><h3>Radio Pharos</h3><p>University media and student engagement.</p></div>
+    <div class="card"><h3>Student Union</h3><p>Student engagement and representation.</p></div>
+    <div class="card"><h3>IEEE</h3><p>Professional technology community.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <div class="eyebrow">06 / Let's Connect</div>
+  <h2 class="section-title">Let's Build Something <span class="gold">Great.</span></h2>
+  <p>Open to software development projects, business collaborations and professional opportunities.</p>
+
+  <div class="buttons">
+    <a class="btn btn-primary" href="mailto:Hanteramohmed53@gmail.com">Email Me ↗</a>
+    <a class="btn" href="https://wa.me/201223831373" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="https://github.com/mohamedattia12" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" id="cvLink" href="cv.pdf" hidden>Download CV ↓</a>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Mohamed Essam Attia.
+  <br>Alexandria, Egypt · Technology with Purpose.
+</footer>
+
+<script>
+function toggleMenu(button) {
+  const open = document.getElementById('navLinks').classList.toggle('open');
+  button.setAttribute('aria-expanded', String(open));
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.querySelector('.menu').setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+
+fetch('cv.pdf', {method:'HEAD'})
+  .then(response => {
+    if(response.ok && response.headers.get('content-type')?.includes('pdf')) {
+      document.getElementById('cvLink').hidden = false;
+    }
+  }).catch(() => {});
+</script>
+
+</body>
+</html>
+
