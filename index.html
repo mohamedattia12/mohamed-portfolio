@@ -1,486 +1,918 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mohamed Essam Attia — Software Developer, Entrepreneur and Youth Leader.">
-<title>Mohamed Essam Attia | Portfolio</title>
+<meta name="theme-color" content="#05070d">
+<meta name="description" content="Mohamed Essam Attia — Software Developer, Entrepreneur and Technology Portfolio.">
+<title>Mohamed Essam Attia | Beyond Code</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #07090e;
-  --panel: #10141d;
-  --gold: #d9b578;
-  --text: #f4f4f5;
-  --muted: #9da6b5;
-  --border: rgba(217,181,120,.18);
+  --bg:#05070d;
+  --surface:#0c111c;
+  --gold:#d4af37;
+  --light:#f4f4f5;
+  --muted:#9aa5b8;
+  --border:rgba(212,175,55,.19);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  line-height: 1.7;
-  overflow-x: hidden;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--light);
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+html[lang=ar] body{font-family:Cairo,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:Cairo,sans-serif;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+p{color:var(--muted)}
+::selection{background:var(--gold);color:#000}
+[hidden]{display:none!important}
+
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+#progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  background:var(--gold);
+  z-index:1000;
 }
 
-::selection { background: var(--gold); color: #000; }
-a { color: inherit; text-decoration: none; }
-h1,h2,h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+nav{
+  position:fixed;
+  top:16px;
+  left:4%;
+  width:92%;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 25px;
+  border:1px solid var(--border);
+  background:rgba(9,13,23,.88);
+  backdrop-filter:blur(20px);
+  border-radius:15px;
+}
+.logo{
+  font-size:26px;
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:-1px;
+}
+.navlinks{display:flex;gap:24px;font-size:12px}
+.navlinks a:hover{color:var(--gold)}
+.navbuttons{display:flex;gap:10px}
+.smallbtn{
+  color:var(--gold);
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:7px 12px;
+}
+.menu{display:none}
 
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 6%;
-  background: rgba(7,9,14,.88);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
+.hero{
+  min-height:100svh;
+  padding:150px 8% 90px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  align-items:center;
+  gap:35px;
+  position:relative;
+  background:radial-gradient(ellipse at 80% 45%,#14233c88,transparent 55%);
+}
+.kicker{
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+h1{
+  font-size:clamp(48px,7.5vw,110px);
+  letter-spacing:-5px;
+}
+.gold{
+  color:var(--gold);
+  background:linear-gradient(110deg,#fff0b5,#d4af37,#987119);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero h2{
+  font-size:clamp(18px,2.4vw,29px);
+  margin:25px 0 18px;
+  font-weight:500;
+}
+.hero p{max-width:570px;font-size:15px}
+.buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 24px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  border:1px solid var(--border);
+  color:var(--light);
+  background:#0c111c;
+  transition:.3s;
+}
+.primary{background:var(--gold);color:#080a10;border-color:var(--gold)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 35px #d4af3722}
+
+.visual{
+  height:440px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  perspective:900px;
+}
+.orbit-system{
+  width:300px;
+  height:300px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  transform-style:preserve-3d;
+}
+.core{
+  position:absolute;
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff4bd,#c99b25 20%,#26334b 55%,#080b13 80%);
+  box-shadow:0 0 65px #d4af3744,inset 0 0 30px #d4af3733;
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  font-weight:700;
+  letter-spacing:-4px;
+  color:#fff;
+  animation:breathe 5s ease-in-out infinite;
+}
+.ring{
+  position:absolute;
+  width:280px;
+  height:280px;
+  border:1px solid #d4af3766;
+  border-radius:50%;
+  transform-style:preserve-3d;
+}
+.ring:after{
+  content:'';
+  position:absolute;
+  width:10px;
+  height:10px;
+  top:20px;
+  left:50px;
+  border-radius:50%;
+  background:#ffe6a0;
+  box-shadow:0 0 20px var(--gold);
+}
+.r1{animation:orbit1 13s linear infinite}
+.r2{animation:orbit2 17s linear infinite}
+.r3{animation:orbit3 21s linear infinite;width:340px;height:340px}
+.r4{width:380px;height:380px;border-style:dashed;opacity:.25;animation:spin 35s linear infinite}
+@keyframes orbit1{from{transform:rotateX(65deg) rotateZ(0)}to{transform:rotateX(65deg) rotateZ(360deg)}}
+@keyframes orbit2{from{transform:rotateY(65deg) rotateZ(0)}to{transform:rotateY(65deg) rotateZ(-360deg)}}
+@keyframes orbit3{from{transform:rotateX(35deg) rotateY(50deg) rotateZ(0)}to{transform:rotateX(35deg) rotateY(50deg) rotateZ(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.06);box-shadow:0 0 100px #d4af3755}}
+.floating{
+  position:absolute;
+  background:#0e1725dd;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 18px;
+  font-size:11px;
+  color:var(--gold);
+  animation:float 5s ease-in-out infinite;
+}
+.f1{top:10%;left:5%}
+.f2{bottom:10%;right:5%;animation-delay:1s}
+.f3{top:18%;right:0;animation-delay:2s}
+.f4{bottom:20%;left:0;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin:0 6%;
+  background:#0b101add;
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.stat{text-align:center;padding:30px 12px}
+.stat strong{display:block;font-size:43px;color:var(--gold);font-family:'Space Grotesk',sans-serif}
+.stat span{font-size:12px;color:var(--muted)}
+
+section{padding:100px 8%;scroll-margin-top:80px}
+.title{font-size:clamp(34px,5vw,64px);letter-spacing:-2px;margin-bottom:18px}
+.intro{max-width:700px;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:linear-gradient(145deg,#111a29,#0a0e17);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:26px;
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+}
+.card:hover{transform:translateY(-6px);border-color:#d4af3788}
+.card h3{font-size:24px;margin:15px 0 12px}
+.card p{font-size:13px}
+.label{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:700}
+.aboutgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.aboutgrid .card{padding:35px}
+.timeline{border-inline-start:1px solid var(--gold);padding-inline-start:28px;margin-top:30px}
+.event{position:relative;padding-bottom:32px}
+.event:before{
+  content:'';
+  position:absolute;
+  inset-inline-start:-34px;
+  top:5px;
+  width:10px;
+  height:10px;
+  background:var(--gold);
+  border-radius:50%;
+  box-shadow:0 0 15px var(--gold);
+}
+.event h3{margin:8px 0}
+.event small{color:var(--gold)}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filter{
+  background:#0c111c;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:9px 18px;
+  font-size:12px;
+}
+.filter.active{background:var(--gold);color:#000}
+.project{padding:15px}
+.project-content{padding:12px}
+.project-art{
+  height:180px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle at 70% 20%,#263f61,#0b1423 70%);
+}
+.project-art:before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.art-symbol{
+  position:relative;
+  font-size:42px;
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:-2px;
+  text-shadow:0 0 25px #d4af3744;
+}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
+.tag{
+  padding:5px 10px;
+  border-radius:30px;
+  border:1px solid var(--border);
+  font-size:10px;
+  color:var(--gold);
+}
+.detail{
+  margin-top:20px;
+  background:none;
+  border:0;
+  color:var(--gold);
+  font-size:13px;
+  font-weight:700;
+}
+.venture-logo{
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  font-size:32px;
+  font-weight:700;
+  color:var(--gold);
+  border:1px solid var(--border);
+  background:#080c14;
+}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skills .card h3{margin-top:0}
+.skills .tag{font-size:12px;padding:7px 12px}
+.contact{
+  text-align:center;
+  background:radial-gradient(ellipse at center,#17243a99,transparent 75%);
+}
+.contact .buttons{justify-content:center}
+.contact p{max-width:650px;margin:auto}
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:35px;
+  font-size:12px;
+  color:var(--muted);
 }
 
-.logo { font-size: 23px; font-weight: 700; color: var(--gold); }
-.nav-links { display: flex; gap: 25px; font-size: 13px; }
-.nav-links a:hover { color: var(--gold); }
-.menu { display: none; color: var(--gold); background: none; border: 0; font-size: 25px; cursor: pointer; }
-
-.hero {
-  min-height: 88vh;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 50px;
-  padding: 90px 8%;
-  position: relative;
-  background: radial-gradient(ellipse at 80% 40%, #202b3d 0%, transparent 50%);
+dialog{
+  margin:auto;
+  max-width:600px;
+  width:90%;
+  padding:35px;
+  border-radius:18px;
+  border:1px solid var(--gold);
+  color:var(--light);
+  background:#101827;
+  max-height:85vh;
+  overflow:auto;
 }
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
+dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+dialog h2{margin:15px 0}
+dialog p{margin:15px 0}
+.close{
+  float:inline-end;
+  color:var(--gold);
+  border:0;
+  background:none;
+  font-size:26px;
 }
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
 
-h1 { font-size: clamp(48px,7vw,95px); letter-spacing: -4px; }
-.gold { color: var(--gold); }
-.hero h2 { font-size: 20px; margin: 24px 0; font-weight: 500; }
-p { color: var(--muted); }
-.hero p { max-width: 590px; }
-
-.buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-.btn {
-  display: inline-block;
-  padding: 13px 24px;
-  border: 1px solid var(--gold);
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: .3s;
-}
-.btn-primary { background: var(--gold); color: #07090e; }
-.btn:hover { transform: translateY(-4px); box-shadow: 0 8px 30px #d9b57822; }
-
-.portrait {
-  position: relative;
-  aspect-ratio: 4/5;
-  max-width: 390px;
-  width: 100%;
-  margin: auto;
-  background: linear-gradient(145deg,#222d40,#0d1119);
-  border: 1px solid var(--border);
-  border-radius: 160px 160px 12px 12px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.portrait img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.initials {
-  font-size: 95px;
-  font-family: 'Space Grotesk', sans-serif;
-  color: var(--gold);
-  opacity: .65;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  padding: 30px 8%;
-  border-block: 1px solid var(--border);
-}
-
-.stat { text-align: center; padding: 20px 8px; }
-.stat strong { font-size: 42px; color: var(--gold); display: block; }
-.stat span { font-size: 12px; color: var(--muted); }
-
-section { padding: 90px 8%; scroll-margin-top: 70px; }
-.section-title { font-size: clamp(32px,5vw,53px); margin-bottom: 20px; }
-.intro { max-width: 700px; margin-bottom: 40px; }
-
-.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
-  transition: transform .3s, border-color .3s;
-}
-
-.card:hover { transform: translateY(-7px); border-color: var(--gold); }
-.card h3 { font-size: 24px; margin: 16px 0 12px; }
-.card p { font-size: 14px; }
-.card-number { color: var(--gold); font-size: 12px; letter-spacing: 3px; }
-
-.project-cover {
-  height: 180px;
-  border-radius: 8px;
-  background: radial-gradient(circle at top right,#34445d,#101722);
-  display: grid;
-  place-items: center;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--gold);
-  border: 1px solid var(--border);
-}
-
-.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
-.tag {
-  font-size: 10px;
-  color: var(--gold);
-  border: 1px solid var(--border);
-  padding: 5px 10px;
-  border-radius: 30px;
-}
-
-.timeline {
-  border-left: 1px solid var(--gold);
-  padding-left: 30px;
-  margin-top: 35px;
-}
-.event { position: relative; padding-bottom: 40px; }
-.event:before {
-  content: '';
-  position: absolute;
-  left: -36px;
-  top: 6px;
-  width: 11px;
-  height: 11px;
-  background: var(--gold);
-  border-radius: 50%;
-}
-.event h3 { margin: 10px 0; }
-.event small { color: var(--gold); }
-
-.skills-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
-
-.contact {
-  text-align: center;
-  background: radial-gradient(ellipse at center,#192332,transparent 70%);
-}
-.contact p { max-width: 600px; margin: auto; }
-.contact .buttons { justify-content: center; }
-
-footer {
-  padding: 30px 8%;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.reveal { opacity: 0; transform: translateY(25px); transition: .7s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-@media(max-width: 800px) {
-  .hero { grid-template-columns: 1fr; padding-top: 65px; }
-  .portrait { max-width: 280px; }
-  .grid { grid-template-columns: 1fr; }
-  .skills-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2,1fr); }
-  h1 { letter-spacing: -2px; }
-  .menu { display: block; }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    right: 0;
-    background: #10141d;
-    padding: 25px;
-    flex-direction: column;
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:130px 6% 50px}
+  .visual{height:370px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .aboutgrid{grid-template-columns:1fr}
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:#0c111c;
+    border:1px solid var(--border);
+    border-radius:12px;
+    flex-direction:column;
   }
-  .nav-links.open { display: flex; }
-  section { padding: 65px 6%; }
+  .navlinks.open{display:flex}
+  .menu{display:block}
+  h1{letter-spacing:-2px}
 }
-
-@media(prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+@media(max-width:600px){
+  .grid,.skills{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section{padding:65px 6%}
+  .visual{height:330px}
+  .orbit-system{transform:scale(.75)}
+  .floating{font-size:10px;padding:8px 12px}
+  .stat strong{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
+<canvas id="particles"></canvas>
+<div id="progress"></div>
 
 <nav>
-  <a class="logo" href="#home">ME<span style="color:white">.</span></a>
-  <button class="menu" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
-  <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#ventures">Ventures</a>
-    <a href="#skills">Expertise</a>
-    <a href="#leadership">Leadership</a>
-    <a href="#contact">Contact</a>
+  <a class="logo" href="#home">ME.</a>
+  <div class="navlinks" id="navlinks">
+    <a href="#about" data-ar="نبذة عني">About</a>
+    <a href="#projects" data-ar="المشروعات">Projects</a>
+    <a href="#ventures" data-ar="الشركات">Ventures</a>
+    <a href="#skills" data-ar="المهارات">Expertise</a>
+    <a href="#leadership" data-ar="القيادة">Leadership</a>
+    <a href="#contact" data-ar="تواصل">Contact</a>
+  </div>
+  <div class="navbuttons">
+    <button class="smallbtn" id="langBtn" onclick="switchLanguage()">عربي</button>
+    <button class="smallbtn menu" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </nav>
 
 <header class="hero" id="home">
   <div>
-    <div class="eyebrow">Technology · Business · Leadership</div>
-    <h1>Mohamed<br><span class="gold">Essam Attia.</span></h1>
-    <h2>Software Developer & Entrepreneur</h2>
-    <p>Building intelligent digital solutions, transforming ideas into products, and pursuing meaningful impact through technology, entrepreneurship and community leadership.</p>
+    <div class="kicker" data-ar="التكنولوجيا • الأعمال • القيادة">TECHNOLOGY / BUSINESS / LEADERSHIP</div>
+    <h1>
+      <span data-ar="محمد عصام">Mohamed</span><br>
+      <span class="gold" data-ar="عطية.">Essam Attia.</span>
+    </h1>
+    <h2 data-ar="مطور برمجيات ورائد أعمال">Software Developer & Entrepreneur</h2>
+    <p data-ar="أعمل على تطوير الحلول الرقمية والأنظمة البرمجية وتحويل الأفكار إلى مشروعات ذات قيمة، من خلال التكنولوجيا وريادة الأعمال والقيادة.">
+      Building digital solutions, engineering software systems and transforming ideas into meaningful ventures through technology, entrepreneurship and leadership.
+    </p>
     <div class="buttons">
-      <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
-      <a class="btn" href="#contact">Get In Touch</a>
+      <a class="btn primary" href="#projects" data-ar="استكشف مشروعاتي">Explore My Work ↗</a>
+      <a class="btn" href="#contact" data-ar="تواصل معي">Get In Touch</a>
     </div>
   </div>
-  <div class="portrait">
-    <span class="initials">ME</span>
-    <img src="profile.jpg" alt="Mohamed Essam Attia" onerror="this.remove()">
+
+  <div class="visual" aria-hidden="true">
+    <div class="orbit-system">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="ring r4"></div>
+      <div class="core">ME</div>
+    </div>
+    <div class="floating f1">FULL-STACK</div>
+    <div class="floating f2">ENTREPRENEUR</div>
+    <div class="floating f3">AI / SYSTEMS</div>
+    <div class="floating f4">LEADERSHIP</div>
   </div>
 </header>
 
-<div class="stats">
-  <div class="stat"><strong>2022</strong><span>Development Journey</span></div>
-  <div class="stat"><strong>11+</strong><span>Completed Projects</span></div>
-  <div class="stat"><strong>16+</strong><span>Clients Served</span></div>
-  <div class="stat"><strong>4</strong><span>Client Markets</span></div>
+<div class="stats" id="stats">
+  <div class="stat">
+    <strong data-count="2022">2022</strong>
+    <span data-ar="بداية المسار البرمجي">Development Journey</span>
+  </div>
+  <div class="stat">
+    <strong data-count="11" data-suffix="+">11+</strong>
+    <span data-ar="مشروع مكتمل">Completed Projects</span>
+  </div>
+  <div class="stat">
+    <strong data-count="16" data-suffix="+">16+</strong>
+    <span data-ar="عميل">Clients Served</span>
+  </div>
+  <div class="stat">
+    <strong data-count="4">4</strong>
+    <span data-ar="أسواق محلية ودولية">Client Markets</span>
+  </div>
 </div>
 
 <section id="about" class="reveal">
-  <div class="eyebrow">01 / About Me</div>
-  <h2 class="section-title">Driven by <span class="gold">Purpose.</span></h2>
-  <p class="intro">I am a Computer Science and Artificial Intelligence student at Pharos University in Alexandria, Egypt, with professional freelance software development experience since 2024. My interests span enterprise software, artificial intelligence, business development and youth leadership.</p>
-  <div class="timeline">
-    <div class="event">
-      <small>2022 — PRESENT</small>
-      <h3>Software Development Journey</h3>
-      <p>Developing technical expertise across programming, web applications and software engineering.</p>
+  <div class="kicker">01 / PROFILE</div>
+  <h2 class="title" data-ar="التكنولوجيا برؤية مختلفة.">Driven by Purpose.</h2>
+
+  <div class="aboutgrid">
+    <div class="card">
+      <div class="label">PROFESSIONAL PROFILE</div>
+      <h3 data-ar="نبذة عني">About Me</h3>
+      <p data-ar="طالب بكلية علوم الحاسب والذكاء الاصطناعي بجامعة فاروس بالإسكندرية، بدأت مساري البرمجي عام 2022 والعمل المهني الحر عام 2024. أهتم بتطوير الأنظمة المؤسسية والذكاء الاصطناعي وريادة الأعمال.">
+        Computer Science and Artificial Intelligence student at Pharos University in Alexandria. My software development journey began in 2022, followed by professional freelance work in 2024. My interests include enterprise systems, artificial intelligence and entrepreneurship.
+      </p>
+
+      <div class="timeline">
+        <div class="event">
+          <small>2022 — PRESENT</small>
+          <h3 data-ar="التطوير البرمجي">Software Development</h3>
+          <p data-ar="تطوير المهارات البرمجية وهندسة الأنظمة.">Programming and software engineering.</p>
+        </div>
+        <div class="event">
+          <small>2024 — PRESENT</small>
+          <h3 data-ar="مطور برمجيات مستقل">Freelance Developer</h3>
+          <p data-ar="تطوير حلول برمجية لعملاء محليين ودوليين.">Software solutions for local and international clients.</p>
+        </div>
+        <div class="event">
+          <small>EDUCATION</small>
+          <h3 data-ar="جامعة فاروس بالإسكندرية">Pharos University</h3>
+          <p data-ar="علوم الحاسب والذكاء الاصطناعي.">Computer Science & Artificial Intelligence.</p>
+        </div>
+      </div>
     </div>
-    <div class="event">
-      <small>2024 — PRESENT</small>
-      <h3>Freelance Full-Stack Developer</h3>
-      <p>Delivering software solutions for clients in Egypt, the United Kingdom, the UAE and India.</p>
-    </div>
-    <div class="event">
-      <small>EDUCATION</small>
-      <h3>Pharos University in Alexandria</h3>
-      <p>Computer Science & Artificial Intelligence.</p>
+
+    <div class="card">
+      <div class="label">GLOBAL EXPERIENCE</div>
+      <h3 data-ar="أسواق العمل">Client Markets</h3>
+      <p>🇪🇬 Egypt</p><br>
+      <p>🇬🇧 United Kingdom</p><br>
+      <p>🇦🇪 United Arab Emirates</p><br>
+      <p>🇮🇳 India</p><br>
+
+      <h3 data-ar="اللغات">Languages</h3>
+      <p>Arabic — Native</p>
+      <p>English — C1 (Self-assessed)</p>
+
+      <h3 data-ar="منصات العمل الحر">Freelance Platforms</h3>
+      <div class="tags">
+        <span class="tag">Upwork</span>
+        <span class="tag">Fiverr</span>
+        <span class="tag">Freelancer</span>
+        <span class="tag">Mostaql</span>
+        <span class="tag">Khamsat</span>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="projects" class="reveal">
-  <div class="eyebrow">02 / Selected Work</div>
-  <h2 class="section-title">Engineering <span class="gold">Solutions.</span></h2>
-  <p class="intro">Selected professional, entrepreneurial and academic software projects.</p>
-  <div class="grid">
+  <div class="kicker">02 / PORTFOLIO</div>
+  <h2 class="title" data-ar="المشروعات البرمجية">Selected Engineering Work.</h2>
+  <p class="intro" data-ar="مجموعة من المشروعات المهنية والأكاديمية والريادية.">A selection of professional, academic and entrepreneurial software projects.</p>
 
-    <article class="card">
-      <div class="project-cover">NEXUS / ERP</div>
-      <h3>NEXUS ERP</h3>
-      <p>Enterprise resource planning system covering human resources, inventory, procurement, accounting, CRM and reporting.</p>
-      <div class="tags">
-        <span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="project-cover">MEDCORE +</div>
-      <h3>MEDCORE HMS</h3>
-      <p>Hospital management software covering electronic health records, appointments, pharmacy, billing and patient services.</p>
-      <div class="tags">
-        <span class="tag">FastAPI</span><span class="tag">Flutter</span><span class="tag">Next.js</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="project-cover">MEDNEXA</div>
-      <h3>MEDNEXA</h3>
-      <p>A medical education technology project focused on virtual hospital training and interactive clinical learning.</p>
-      <div class="tags">
-        <span class="tag">HealthTech</span><span class="tag">Supabase</span><span class="tag">TypeScript</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="project-cover">SHIFT / 26</div>
-      <h3>SHIFT26</h3>
-      <p>Academic software engineering project exploring substitution encryption, system requirements and software testing.</p>
-      <div class="tags"><span class="tag">Encryption</span><span class="tag">Academic</span></div>
-    </article>
-
-    <article class="card">
-      <div class="project-cover">ROBOT / AI</div>
-      <h3>Warehouse Robot Planner</h3>
-      <p>Academic intelligent systems project exploring search algorithms and warehouse robot planning.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">AI</span><span class="tag">Algorithms</span></div>
-    </article>
-
-    <article class="card">
-      <div class="project-cover">FOOD / APP</div>
-      <h3>Food Delivery Prototype</h3>
-      <p>Academic application prototype exploring user experience and digital food ordering workflows.</p>
-      <div class="tags"><span class="tag">Prototype</span><span class="tag">UI/UX</span></div>
-    </article>
-
+  <div class="filters">
+    <button class="filter active" data-filter="all" data-ar="الكل">All</button>
+    <button class="filter" data-filter="professional" data-ar="مهني">Professional</button>
+    <button class="filter" data-filter="venture" data-ar="ريادي">Ventures</button>
+    <button class="filter" data-filter="academic" data-ar="أكاديمي">Academic</button>
   </div>
+
+  <div class="grid" id="projectGrid"></div>
 </section>
 
 <section id="ventures" class="reveal">
-  <div class="eyebrow">03 / Entrepreneurship</div>
-  <h2 class="section-title">Beyond <span class="gold">Code.</span></h2>
+  <div class="kicker">03 / ENTREPRENEURSHIP</div>
+  <h2 class="title" data-ar="أبعد من البرمجة.">Beyond Code.</h2>
 
   <div class="grid">
     <article class="card">
-      <span class="card-number">01 — TECHNOLOGY</span>
+      <div class="venture-logo">D.</div>
       <h3>Devpulse</h3>
-      <p>Software solutions, digital products and enterprise application development.</p>
+      <div class="label">SOFTWARE SOLUTIONS</div>
+      <p data-ar="مشروع متخصص في تطوير البرمجيات والمنتجات الرقمية والحلول المؤسسية.">Software solutions, digital products and enterprise application development.</p>
     </article>
+
     <article class="card">
-      <span class="card-number">02 — HEALTHTECH</span>
+      <div class="venture-logo" style="color:#5ce2d3">M+</div>
       <h3>MEDNEXA</h3>
-      <p>Technology-driven medical education and virtual clinical training.</p>
+      <div class="label">MEDICAL TECHNOLOGY</div>
+      <p data-ar="مشروع تقني للتعليم الطبي والتدريب السريري الافتراضي.">Medical education technology and virtual clinical training.</p>
     </article>
-    <article class="card" style="background:#103b2c">
-      <span class="card-number">03 — CONSUMER BRAND</span>
+
+    <article class="card" style="background:linear-gradient(140deg,#103b2c,#071a14)">
+      <div class="venture-logo">K.</div>
       <h3>KARO</h3>
-      <p>A specialty coffee brand focused on quality, identity and customer experience.</p>
+      <div class="label">SPECIALTY COFFEE</div>
+      <p data-ar="مشروع علامة تجارية للقهوة المختصة يركز على الجودة والهوية وتجربة العملاء.">A specialty coffee venture focused on quality, identity and customer experience.</p>
     </article>
   </div>
 </section>
 
 <section id="skills" class="reveal">
-  <div class="eyebrow">04 / Expertise</div>
-  <h2 class="section-title">Technical <span class="gold">Arsenal.</span></h2>
-
-  <div class="skills-grid">
-    <div class="card">
-      <h3>Programming</h3>
-      <p>Python · JavaScript · TypeScript · Java · C++ · C# · PHP · Dart · SQL</p>
-    </div>
-    <div class="card">
-      <h3>Frontend</h3>
-      <p>React · Next.js · Angular · Vue.js · Tailwind CSS · Bootstrap · HTML5 · CSS3</p>
-    </div>
-    <div class="card">
-      <h3>Backend</h3>
-      <p>Node.js · NestJS · Express · FastAPI · Flask · .NET</p>
-    </div>
-    <div class="card">
-      <h3>Data & Mobile</h3>
-      <p>PostgreSQL · MySQL · Redis · Supabase · Firebase · Flutter</p>
-    </div>
-    <div class="card">
-      <h3>Artificial Intelligence</h3>
-      <p>Machine Learning · PyTorch · TensorFlow · Pandas · Computer Vision · LLMs</p>
-    </div>
-    <div class="card">
-      <h3>Software Engineering</h3>
-      <p>System Design · REST APIs · Microservices · UML · Agile · GitHub · Linux</p>
-    </div>
-  </div>
+  <div class="kicker">04 / EXPERTISE</div>
+  <h2 class="title" data-ar="المهارات والخبرات التقنية">Technical Arsenal.</h2>
+  <div class="skills" id="skillsGrid"></div>
 </section>
 
 <section id="leadership" class="reveal">
-  <div class="eyebrow">05 / Community</div>
-  <h2 class="section-title">Leadership & <span class="gold">Impact.</span></h2>
+  <div class="kicker">05 / LEADERSHIP</div>
+  <h2 class="title" data-ar="القيادة والأثر المجتمعي">Leadership & Impact.</h2>
+
   <div class="grid">
-    <div class="card"><h3>YLC</h3><p>Youth leadership and personal development.</p></div>
-    <div class="card"><h3>SYS Youth Summit</h3><p>Organizing committee participation.</p></div>
-    <div class="card"><h3>Life Makers</h3><p>Volunteering and community development.</p></div>
-    <div class="card"><h3>Radio Pharos</h3><p>University media and student engagement.</p></div>
-    <div class="card"><h3>Student Union</h3><p>Student engagement and representation.</p></div>
-    <div class="card"><h3>IEEE</h3><p>Professional technology community.</p></div>
+    <div class="card">
+      <div class="label">01 / LEADERSHIP</div>
+      <h3>YLC</h3>
+      <p data-ar="القيادة الشبابية والتطوير الشخصي.">Youth leadership and personal development.</p>
+    </div>
+    <div class="card">
+      <div class="label">02 / ORGANIZATION</div>
+      <h3>SYS Youth Summit</h3>
+      <p data-ar="المشاركة في لجنة التنظيم.">Organizing committee participation.</p>
+    </div>
+    <div class="card">
+      <div class="label">03 / COMMUNITY</div>
+      <h3>Life Makers</h3>
+      <p data-ar="العمل التطوعي والتنمية المجتمعية.">Volunteering and community development.</p>
+    </div>
+    <div class="card">
+      <div class="label">04 / MEDIA</div>
+      <h3>Radio Pharos</h3>
+      <p data-ar="الإعلام الجامعي والأنشطة الطلابية.">University media and student engagement.</p>
+    </div>
+    <div class="card">
+      <div class="label">05 / STUDENTS</div>
+      <h3>Student Union</h3>
+      <p data-ar="العمل الطلابي والتمثيل الطلابي.">Student engagement and representation.</p>
+    </div>
+    <div class="card">
+      <div class="label">06 / TECHNOLOGY</div>
+      <h3>IEEE</h3>
+      <p data-ar="المجتمع المهني للهندسة والتكنولوجيا.">Professional technology community.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h3 data-ar="الخبرات الإدارية والقيادية">Management & Leadership Skills</h3>
+    <div class="tags">
+      <span class="tag">Team Management</span>
+      <span class="tag">Strategic Thinking</span>
+      <span class="tag">Negotiation</span>
+      <span class="tag">Public Speaking</span>
+      <span class="tag">Business Development</span>
+      <span class="tag">Financial Planning</span>
+      <span class="tag">Market Research</span>
+      <span class="tag">Event Planning</span>
+      <span class="tag">Brand Development</span>
+      <span class="tag">Decision Making</span>
+    </div>
   </div>
 </section>
 
 <section id="contact" class="contact reveal">
-  <div class="eyebrow">06 / Let's Connect</div>
-  <h2 class="section-title">Let's Build Something <span class="gold">Great.</span></h2>
-  <p>Open to software development projects, business collaborations and professional opportunities.</p>
-
+  <div class="kicker">06 / CONNECTION</div>
+  <h2 class="title" data-ar="لنبنِ شيئًا استثنائيًا.">Let's Build Something Great.</h2>
+  <p data-ar="متاح للتعاون في المشروعات البرمجية والفرص المهنية والشراكات التجارية.">
+    Open to software projects, professional opportunities and business collaborations.
+  </p>
   <div class="buttons">
-    <a class="btn btn-primary" href="mailto:Hanteramohmed53@gmail.com">Email Me ↗</a>
+    <a class="btn primary" href="mailto:Hanteramohmed53@gmail.com" data-ar="البريد الإلكتروني">Email Me ↗</a>
     <a class="btn" href="https://wa.me/201223831373" target="_blank" rel="noopener">WhatsApp</a>
     <a class="btn" href="https://github.com/mohamedattia12" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" id="cvLink" href="cv.pdf" hidden>Download CV ↓</a>
+    <a class="btn" id="cvLink" href="cv.pdf" data-ar="تحميل السيرة الذاتية" hidden>Download CV ↓</a>
   </div>
 </section>
 
 <footer>
-  © <span id="year"></span> Mohamed Essam Attia.
-  <br>Alexandria, Egypt · Technology with Purpose.
+  <div class="logo">ME.</div>
+  <p>© <span id="year"></span> Mohamed Essam Attia.</p>
+  <p>Alexandria, Egypt · Technology with Purpose.</p>
 </footer>
 
-<script>
-function toggleMenu(button) {
-  const open = document.getElementById('navLinks').classList.toggle('open');
-  button.setAttribute('aria-expanded', String(open));
-}
+<dialog id="projectDialog">
+  <button class="close" aria-label="Close" onclick="document.getElementById('projectDialog').close()">×</button>
+  <div class="label" id="dialogLabel"></div>
+  <h2 id="dialogTitle"></h2>
+  <p id="dialogText"></p>
+  <div class="tags" id="dialogTags"></div>
+</dialog>
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById('navLinks').classList.remove('open');
-    document.querySelector('.menu').setAttribute('aria-expanded', 'false');
-  });
+<script>
+const projects=[
+{
+ name:'NEXUS ERP',
+ symbol:'NEXUS / ERP',
+ type:'professional',
+ label:'ENTERPRISE SOFTWARE',
+ en:'Enterprise resource planning covering HR, inventory, procurement, accounting and CRM.',
+ ar:'نظام لإدارة الموارد المؤسسية والموارد البشرية والمخزون والمشتريات والحسابات والعملاء.',
+ detail:'Enterprise software project covering payroll, multi-branch management, reporting, permissions and core business workflows.',
+ detailAr:'مشروع برمجي مؤسسي يشمل الرواتب والفروع والتقارير والصلاحيات وإدارة العمليات التجارية.',
+ tags:['Next.js','TypeScript','NestJS','PostgreSQL']
+},
+{
+ name:'MEDCORE HMS',
+ symbol:'MEDCORE +',
+ type:'professional',
+ label:'HEALTHCARE SYSTEMS',
+ en:'Hospital management software with electronic health records and patient services.',
+ ar:'نظام لإدارة المستشفيات والسجلات الطبية الإلكترونية وخدمات المرضى.',
+ detail:'Healthcare management project covering appointments, staff, laboratory, radiology, pharmacy, billing, insurance and patient mobile services.',
+ detailAr:'مشروع لإدارة المواعيد والموظفين والمعامل والأشعة والصيدلية والفواتير والتأمين وخدمات المرضى.',
+ tags:['Next.js','FastAPI','PostgreSQL','Flutter']
+},
+{
+ name:'MEDNEXA',
+ symbol:'MEDNEXA',
+ type:'venture',
+ label:'MEDICAL TECHNOLOGY',
+ en:'Virtual hospital and medical education technology.',
+ ar:'مشروع مستشفى افتراضي وتكنولوجيا التعليم الطبي.',
+ detail:'A medical learning platform designed around virtual clinical cases and interactive hospital training workflows.',
+ detailAr:'منصة للتعليم الطبي تعتمد على الحالات السريرية الافتراضية والتدريب التفاعلي.',
+ tags:['Next.js','Supabase','TypeScript']
+},
+{
+ name:'SHIFT26',
+ symbol:'SHIFT / 26',
+ type:'academic',
+ label:'SOFTWARE ENGINEERING',
+ en:'Academic substitution encryption and software engineering project.',
+ ar:'مشروع أكاديمي في التشفير وهندسة البرمجيات.',
+ detail:'Academic project exploring substitution encryption, requirements analysis, system design and software testing.',
+ detailAr:'مشروع أكاديمي يتناول التشفير وتحليل المتطلبات وتصميم الأنظمة والاختبارات.',
+ tags:['Encryption','System Design','Testing']
+},
+{
+ name:'Warehouse Robot Planner',
+ symbol:'ROBOT / AI',
+ type:'academic',
+ label:'INTELLIGENT SYSTEMS',
+ en:'Academic intelligent systems and robot planning project.',
+ ar:'مشروع أكاديمي للأنظمة الذكية وتخطيط حركة الروبوت.',
+ detail:'Explores artificial intelligence search algorithms and warehouse robot planning.',
+ detailAr:'يتناول خوارزميات البحث في الذكاء الاصطناعي وتخطيط الروبوتات.',
+ tags:['Python','AI','Algorithms']
+},
+{
+ name:'Food Delivery Prototype',
+ symbol:'FOOD / APP',
+ type:'academic',
+ label:'PRODUCT DESIGN',
+ en:'Academic food delivery application prototype.',
+ ar:'نموذج أكاديمي لتطبيق توصيل الطعام.',
+ detail:'Application prototype exploring interface design and digital ordering workflows.',
+ detailAr:'نموذج تطبيق يركز على تصميم الواجهات وتجربة طلب الطعام إلكترونيًا.',
+ tags:['UI/UX','Prototype','Product Design']
+}
+];
+
+const skillGroups=[
+ ['Programming','لغات البرمجة',['Python','JavaScript','TypeScript','Java','C++','C#','PHP','Dart','SQL']],
+ ['Frontend','تطوير الواجهات',['React','Next.js','Angular','Vue.js','Tailwind CSS','Bootstrap','HTML5','CSS3']],
+ ['Backend','تطوير الأنظمة الخلفية',['Node.js','NestJS','Express','FastAPI','Flask','.NET']],
+ ['Data & Mobile','قواعد البيانات والموبايل',['PostgreSQL','MySQL','Redis','Supabase','Firebase','Flutter']],
+ ['Artificial Intelligence','الذكاء الاصطناعي',['Machine Learning','PyTorch','TensorFlow','Pandas','Computer Vision','LLMs']],
+ ['Software Engineering','هندسة البرمجيات',['System Design','REST APIs','Microservices','UML','Agile','GitHub','Linux','Database Design']]
+];
+
+let lang='en';
+let currentFilter='all';
+
+document.querySelectorAll('[data-ar]').forEach(el=>{
+ el.dataset.en=el.textContent;
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-} else {
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+function tags(items){
+ return items.map(t=>'<span class="tag">'+t+'</span>').join('');
 }
 
-fetch('cv.pdf', {method:'HEAD'})
-  .then(response => {
-    if(response.ok && response.headers.get('content-type')?.includes('pdf')) {
-      document.getElementById('cvLink').hidden = false;
-    }
-  }).catch(() => {});
-</script>
+function renderProjects(){
+ const grid=document.getElementById('projectGrid');
+ grid.innerHTML=projects.map((p,i)=>{
+  if(currentFilter!=='all'&&p.type!==currentFilter)return '';
+  return `<article class="card project">
+   <div class="project-art">
+    <div class="art-symbol">${p.symbol}</div>
+   </div>
+   <div class="project-content">
+    <div class="label">${p.label}</div>
+    <h3>${p.name}</h3>
+    <p>${p[lang]}</p>
+    <div class="tags">${tags(p.tags)}</div>
+    <button class="detail" onclick="openProject(${i})">${lang==='ar'?'تفاصيل المشروع':'Project Details ↗'}</button>
+   </div>
+  </article>`;
+ }).join('');
+}
 
+function renderSkills(){
+ document.getElementById('skillsGrid').innerHTML=
+ skillGroups.map(s=>`<div class="card">
+ <h3>${lang==='ar'?s[1]:s[0]}</h3>
+ <div class="tags">${tags(s[2])}</div>
+ </div>`).join('');
+}
+
+function openProject(i){
+ const p=projects[i];
+ document.getElementById('dialogTitle').textContent=p.name;
+ document.getElementById('dialogLabel').textContent=p.label;
+ document.getElementById('dialogText').textContent=lang==='ar'?p.detailAr:p.detail;
+ document.getElementById('dialogTags').innerHTML=tags(p.tags);
+ document.getElementById('projectDialog').showModal();
+}
+
+function switchLanguage(){
+ lang=lang==='en'?'ar':'en';
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';
+ document.querySelectorAll('[data-ar]').forEach(el=>{
+  el.textContent=el.dataset[lang];
+ });
+ renderProjects();
+ renderSkills();
+}
+
+document.querySelectorAll('.filter').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  currentFilter=btn.dataset.filter;
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects();
+ });
+});
+
+const menuBtn=document.getElementById('menuBtn');
+const navlinks=document.getElementById('navlinks');
+
+menuBtn.onclick=()=>{
+ const open=navlinks.classList.toggle('open');
+ menuBtn.setAttribute('aria-expanded',String(open));
+};
+navlinks.querySelectorAll('a').forEach(a=>{
+ a.onclick=()=>{
+  navlinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+ };
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+window.addEventListener('scroll',()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ document.getElementById('progress').style.width=(max>0?window.scrollY/max*100:0)+'%';
+},{passive:true});
+
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if('IntersectionObserver' in window&&!reduced){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   if(e.isIntersecting){
+    e.target.classList.add('show');
+    observer.unobserve(e.target);
+   }
+  });
+ },{threshold:.05});
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+ const counterObserver=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  document.querySelectorAll('[data-count]').forEach(el=>{
+   const target=Number(el.dataset.count);
+   const suffix=el.dataset.suffix||'';
+   const start=performance.now();
+   function animate(now){
+    const t=Math.min((now-start)/1200,1);
+    el.textContent=Math.floor(target*(1-Math.pow(1-t,3)))+suffix;
+    if(t<1)requestAnimationFrame(animate);
+   }
+   requestAnimationFrame(animate);
+  });
+  counterObserver.disconnect();
+ });
+ counterObserver.observe(document.getElementById('stats'));
+}else{
+ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
+}
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let w,h;
+
+function resize(){
+ w=canvas.width=window.innerWidth;
+ h=canvas.height=window.innerHeight;
+ particles=Array.from({length:Math.min(75,Math.floor(w/15))},()=>({
+  x:Math.random()*w,
+  y:Math.random()*h,
+  r:Math.random()*1.5+.3,
+  vx:(Math.random()-.5)*.3,
+  vy:(Math.random()-.5)*.3
+ }));
+}
+resize();
+window.addEventListener('resize',resize);
+
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ particles.forEach(p=>{
+  if(!reduced){
+   p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0)p.x=w;
+   if(p.x>w)p.x=0;
+   if(p.y<0)p.y=h;
+   if(p.y>h)p.y=0;
+  }
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle='rgba(212,175,55,.45)';
+  ctx.fill();
+ });
+ if(!reduced)requestAnimationFrame(draw);
+}
+draw();
+
+fetch('cv.pdf',{method:'HEAD'})
+ .then(r=>{
+  if(r.ok&&r.headers.get('content-type')?.includes('pdf')){
+   document.getElementById('cvLink').hidden=false;
+  }
+ }).catch(()=>{});
+
+renderProjects();
+renderSkills();
+</script>
 </body>
 </html>
 
+    
